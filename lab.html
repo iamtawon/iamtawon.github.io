@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhytoSpec plant monitor – Petit Prism</title>
+<meta name="description" content="PhytoSpec, a home-built multispectral plant monitor: spectral sensors and a near-infrared camera track lettuce growth, leaf health and light dose, with a time-lapse and growth chart.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <nav class="nav wrap" aria-label="Main">
+    <a class="brand" href="index.html">Petit Prism</a>
+    <ul>
+      <li><a href="index.html#projects">Projects</a></li>
+      <li><a href="lab.html" aria-current="page">Lab</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="https://github.com/iamtawon">GitHub</a></li>
+    </ul>
+  </nav>
+  <div class="lead-top wrap">
+    <h1>PhytoSpec plant monitor</h1>
+    <p>A research build from the lab: an instrument that watches plants grow by the light they reflect.</p>
+  </div>
+</header>
+<main>
+<section class="band projects">
+  <div class="wrap">
+    <article class="row" id="phytospec" style="--c:#3fd17a;border-top:0;margin-top:0">
+      <figure class="shot"><img src="media/phytospec-leaf-analysis.jpg" width="1600" height="1201" alt="Top-down camera view of a young lettuce in its pot, with the sensor's 9.5 cm field of view circled and the detected leaf area highlighted in green in a corner inset"><figcaption>What PhytoSpec sees: the leaf area is measured from the camera image, inside the spectral sensor's 9.5 cm field of view.</figcaption></figure>
+      <div>
+        <h3>What it does</h3>
+        <p class="what">A multispectral plant monitor</p>
+        <p>PhytoSpec watches plants grow by measuring the light they reflect. A spectral sensor and a near-infrared camera look down at the leaves, while a second sensor reads the light falling on them. From that it tracks leaf health indices, light dose and growth over days, and logs everything to a small web dashboard.</p>
+        <dl class="specs">
+          <dt>Brain</dt><dd>Raspberry Pi Zero 2 W</dd>
+          <dt>Sensing</dt><dd>Two AS7343 spectral sensors, NoIR camera, temperature and humidity</dd>
+          <dt>Lighting</dt><dd>Custom 8-channel LED panel and driver board</dd>
+        </dl>
+        <span class="status">Personal research build</span>
+      </div>
+    </article>
+    <div class="log" style="--c:#3fd17a">
+      <h4>From the grow log</h4>
+      <div class="log-grid">
+        <figure>
+          <video controls muted playsinline preload="none" poster="media/timelapse-poster.jpg" width="720" height="742">
+            <source src="media/phytospec-timelapse.mp4" type="video/mp4">
+          </video>
+          <figcaption>Time-lapse of one lettuce from day 30 to day 55 after sowing. The graph underneath tracks its leaf area, with the pH, hydrogen peroxide and nutrient changes marked.</figcaption>
+        </figure>
+        <figure>
+          <img src="media/phytospec-ndvi-chart.png" width="1560" height="845" alt="Chart of leaf area and NDVI from day 40 to day 55. Leaf area falls to a low around day 48, then climbs past its earlier level by day 53; NDVI stays flat through the dip and then rises.">
+          <figcaption>Leaf area from the camera and NDVI from the spectral sensor, days 40 to 55. After the nutrient change on day 45.8 the canopy drooped for about three days, then recovered and grew past its earlier size.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <span>Petit Prism · London</span>
+    <a href="https://github.com/iamtawon">github.com/iamtawon</a>
+  </div>
+</footer>
+</body>
+</html>
