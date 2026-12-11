@@ -102,7 +102,7 @@ a{color:var(--link)}a:focus-visible,button:focus-visible{outline:3px solid var(-
 .draft{font-size:13px;color:var(--mute);margin:6px 0 0}
 .row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(28px,4vw,48px) 0;border-top:1px solid var(--line)}
 .row:first-of-type{margin-top:28px}
-.row:nth-of-type(even) .ph{order:2}
+.row:nth-of-type(even)>.ph,.row:nth-of-type(even)>.shot{order:2}
 .ph{aspect-ratio:4/3;background:var(--ph);border-radius:10px;display:grid;place-items:center;text-align:center;color:var(--mute);font-size:14px;padding:16px;
   background-image:repeating-linear-gradient(135deg,transparent 0 14px,color-mix(in srgb,var(--mute) 10%,transparent) 14px 15px)}
 .ph b{display:block;width:44px;height:6px;border-radius:3px;background:var(--c);margin:0 auto 10px}
@@ -120,7 +120,10 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;max-width:60ch}
 .log-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(16px,3vw,40px);align-items:start}
 .log figure{margin:0}
 .log img{background:#fff}
-@media(max-width:760px){.row{grid-template-columns:minmax(0,1fr)}.row:nth-of-type(even) .ph{order:0}.log-grid{grid-template-columns:minmax(0,1fr)}}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px;padding:0 0 clamp(28px,4vw,48px)}
+.gal a,.gal video{display:block;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#000;width:100%;object-fit:cover}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:760px){.row{grid-template-columns:minmax(0,1fr)}.row:nth-of-type(even)>.ph,.row:nth-of-type(even)>.shot{order:0}.log-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 <main>
 <section class="band projects" id="projects">
@@ -160,7 +163,7 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;max-width:60ch}
     </div>
 
     <article class="row" id="suncatcher" style="--c:#ffd84a">
-      <div class="ph"><div><b></b>Photo: lamp casting rainbows in a dark room</div></div>
+      <figure class="shot"><img src="media/suncatcher-lamp.jpg" width="1600" height="1600" alt="The Suncatcher lamp: a 3D-printed lamp head on a stand, shining up through a faceted glass crystal ball"></figure>
       <div>
         <h3>Suncatcher lamp</h3>
         <p class="what">Bring the morning rainbows into the night</p>
@@ -174,9 +177,14 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;max-width:60ch}
         <span class="status">In development · eBay listing planned</span>
       </div>
     </article>
+    <div class="gal">
+      <a href="media/suncatcher-room.jpg"><img src="media/suncatcher-room.jpg" alt="A dark room with rainbow sparkles covering the ceiling and walls" loading="lazy"></a>
+      <a href="media/suncatcher-ceiling.jpg"><img src="media/suncatcher-ceiling.jpg" alt="Looking up at the ceiling: rays of small rainbows spreading out from the lamp" loading="lazy"></a>
+      <video controls muted playsinline loop preload="none" poster="media/suncatcher-ceiling-poster.jpg" aria-label="Video of rainbows moving across the ceiling"><source src="media/suncatcher-ceiling.mp4" type="video/mp4"></video>
+    </div>
 
     <article class="row" id="dichroic" style="--c:#2bb8e6">
-      <div class="ph"><div><b></b>Photo: dichroic pieces in the light field</div></div>
+      <figure class="shot"><img src="media/dichroic-board.jpg" width="1600" height="1600" alt="Dichroic pieces arranged in a ring on a board, lit by a small spotlight from below, throwing bright bands of colour across the board and wall"></figure>
       <div>
         <h3>Dichroic art set</h3>
         <p class="what">Colour that changes with every angle</p>
@@ -189,6 +197,12 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px;max-width:60ch}
         <span class="status">Prototype</span>
       </div>
     </article>
+    <div class="gal">
+      <a href="media/dichroic-pieces.jpg"><img src="media/dichroic-pieces.jpg" alt="Close-up of the dichroic acrylic pieces standing on their bases, casting overlapping colours" loading="lazy"></a>
+      <a href="media/dichroic-closeup.jpg"><img src="media/dichroic-closeup.jpg" alt="Close-up of the board, with rays of colour radiating from the ring of pieces" loading="lazy"></a>
+      <a href="media/dichroic-wall.jpg"><img src="media/dichroic-wall.jpg" alt="The board on a wall, throwing long coloured beams across the wall around it" loading="lazy"></a>
+      <video controls muted playsinline loop preload="none" poster="media/dichroic-moving-poster.jpg" aria-label="Video of a hand moving pieces around on the board, changing the colours"><source src="media/dichroic-moving.mp4" type="video/mp4"></video>
+    </div>
 
     <article class="row" id="keychain" style="--c:#8a4dff">
       <div class="ph"><div><b></b>Photo: keychain in hand</div></div>
