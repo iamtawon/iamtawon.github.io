@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PhytoSpec plant monitor – Petit Prism</title>
+<title>PhytoSpec: a multispectral plant health monitor – Petit Prism</title>
 <meta name="description" content="PhytoSpec, a home-built multispectral plant monitor: spectral sensors and a near-infrared camera track lettuce growth, leaf health and light dose, with a time-lapse and growth chart.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -25,8 +25,8 @@
     </ul>
   </nav>
   <div class="lead-top wrap">
-    <h1>PhytoSpec plant monitor</h1>
-    <p>A research build from the lab: an instrument that watches plants grow by the light they reflect.</p>
+    <h1>PhytoSpec</h1>
+    <p>A multispectral plant health monitor</p>
   </div>
 </header>
 <main>
@@ -36,14 +36,14 @@
       <figure class="shot"><img src="media/phytospec-leaf-analysis.jpg" width="1600" height="1201" alt="Top-down camera view of a young lettuce in its pot, with the sensor's 9.5 cm field of view circled and the detected leaf area highlighted in green in a corner inset"><figcaption>What PhytoSpec sees: the leaf area is measured from the camera image, inside the spectral sensor's 9.5 cm field of view.</figcaption></figure>
       <div>
         <h3>What it does</h3>
-        <p class="what">A multispectral plant monitor</p>
-        <p>PhytoSpec watches plants grow by measuring the light they reflect. A spectral sensor and a near-infrared camera look down at the leaves, while a second sensor reads the light falling on them. From that it tracks leaf health indices, light dose and growth over days, and logs everything to a small web dashboard.</p>
+        <p>Plants show stress in the way their leaves reflect light, often days before any damage is visible. PhytoSpec is a compact device that watches a growing plant around the clock and measures this reflected light across multiple wavelengths. Two spectral sensors measure both the leaf and the light falling on it, so readings stay accurate even when the grow light changes. A camera tracks how much the plant has grown. All of this is shown on a live dashboard.</p>
+        <p>Today this kind of monitoring mostly happens in research labs, on large and costly phenotyping systems. PhytoSpec aims to bring that insight into the growing space itself. It is aimed at growers in closed environments, such as indoor and vertical farms, and at space agriculture, where crops must be monitored automatically with no one on hand to check them. The fourth version is now being tested on lettuce in a sealed growth chamber.</p>
         <dl class="specs">
           <dt>Brain</dt><dd>Raspberry Pi Zero 2 W</dd>
           <dt>Sensing</dt><dd>Two AS7343 spectral sensors, NoIR camera, temperature and humidity</dd>
           <dt>Lighting</dt><dd>Custom 8-channel LED panel and driver board</dd>
         </dl>
-        <span class="status">Personal research build</span>
+        <span class="status">Version 4 in testing</span>
       </div>
     </article>
     <div class="log" style="--c:#3fd17a">
