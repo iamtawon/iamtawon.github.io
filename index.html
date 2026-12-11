@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhytoSpec</title>
+<meta name="description" content="PhytoSpec: things I build with light, plants and sound. A multispectral plant monitor, a rainbow lamp, a dichroic light art set and a piano keychain.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a quiet maker's bench — plain, specific, no sales talk.
+   IDEA: an optical bench — one white beam split into colours, each colour leads to one thing he built.
+   PICTURE: full-width prism and spectrum on a deep night-blue field.
+   COLOUR and TYPE: night blue #0f1830 field, white page, ink #141a26, violet #4a3ad0 for links; Instrument Sans, condensed bold for titles.
+   LAYOUT: spectrum band across the top, then one project per row alternating sides, then about, then footer. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1120);--ink:light-dark(#141a26,#e9edf5);--mute:light-dark(#5a6375,#9aa4b8);--line:light-dark(#e3e6ec,#1e2840);--link:light-dark(#4a3ad0,#a99dff);--night:#0f1830;--ph:light-dark(#f1f3f7,#141c30)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-stretch:78%;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+a{color:var(--link)}a:focus-visible,button:focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--night);color:#e9edf5}
+.nav{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding:18px max(5vw,16px)}
+.brand{font-weight:700;font-stretch:78%;font-size:24px;color:#fff;text-decoration:none;letter-spacing:.01em}
+.nav ul{display:flex;flex-wrap:wrap;gap:4px 22px;list-style:none;margin:0;padding:0}
+.nav ul a{color:#c9d1e3;text-decoration:none;font-size:16px;display:inline-block;padding:10px 0}
+.nav ul a:hover{color:#fff}
+.nav ul a:focus-visible{outline-color:#a99dff}
+.hero{padding:clamp(8px,2vw,24px) max(5vw,16px) clamp(32px,5vw,64px)}
+.hero h1{font-size:clamp(40px,6.5vw,52px);color:#fff;max-width:18ch}
+.hero p{color:#b8c2d8;max-width:52ch;margin:14px 0 0;font-size:18px}
+.bench{position:relative;margin-top:clamp(20px,3vw,36px);aspect-ratio:1200/420;min-height:220px}
+.bench svg{position:absolute;inset:0;width:100%;height:100%}
+.beam{stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.1s ease-out .2s forwards}
+.fan{opacity:0;animation:show .9s ease-out 1.1s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes show{to{opacity:1}}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px;list-style:none;padding:0}
+.keys a{display:block;color:#e9edf5;text-decoration:none;padding:12px 0 4px;border-top:3px solid var(--c);font-weight:600;font-size:16px;min-height:44px}
+.keys a span{display:block;font-weight:400;color:#9aa6c0;font-size:14px}
+.keys a:hover{color:#fff}
+@media(max-width:600px){.keys{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header class="top">
+  <nav class="nav wrap" aria-label="Main">
+    <a class="brand" href="#">PhytoSpec</a>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="https://github.com/iamtawon">GitHub</a></li>
+    </ul>
+  </nav>
+  <div class="hero wrap">
+    <h1>Things I build with light, plants and sound</h1>
+    <p>Sensors, lamps and small objects designed and built at home in London. Each one starts as a question about how light behaves.</p>
+    <div class="bench" aria-hidden="true">
+      <svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <linearGradient id="spec" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ff3b3b"/><stop offset=".18" stop-color="#ff8a1f"/><stop offset=".34" stop-color="#ffd84a"/>
+            <stop offset=".5" stop-color="#3fd17a"/><stop offset=".66" stop-color="#2bb8e6"/><stop offset=".82" stop-color="#3d63ff"/><stop offset="1" stop-color="#8a4dff"/>
+          </linearGradient>
+          <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity=".25"/>
+          </linearGradient>
+          <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#cfe0ff" stop-opacity=".55"/><stop offset="1" stop-color="#6f86c8" stop-opacity=".2"/>
+          </linearGradient>
+          <filter id="glow" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="6"/></filter>
+          <mask id="m"><rect width="1200" height="420" fill="url(#fade)"/></mask>
+        </defs>
+        <line x1="0" y1="232" x2="1200" y2="232" stroke="#24345c" stroke-width="1"/>
+        <path class="fan" d="M470 205 L1200 40 L1200 395 L470 222 Z" fill="url(#spec)" mask="url(#m)"/>
+        <path class="fan" d="M470 205 L1200 40 L1200 395 L470 222 Z" fill="url(#spec)" opacity=".35" filter="url(#glow)"/>
+        <line class="beam" x1="0" y1="250" x2="410" y2="214" stroke="#fff" stroke-width="10" opacity=".35" filter="url(#glow)"/>
+        <line class="beam" x1="0" y1="250" x2="410" y2="214" stroke="#fff" stroke-width="3"/>
+        <polygon points="440,96 540,282 340,282" fill="url(#glass)" stroke="#dbe6ff" stroke-width="2" stroke-linejoin="round"/>
+        <polygon points="440,96 540,282 492,282" fill="#fff" opacity=".08"/>
+        <ellipse cx="440" cy="292" rx="118" ry="9" fill="#060b18" opacity=".7"/>
+      </svg>
+    </div>
+    <ul class="keys">
+      <li><a href="#phytospec" style="--c:#3fd17a">PhytoSpec<span>Plant monitor</span></a></li>
+      <li><a href="#suncatcher" style="--c:#ffd84a">Suncatcher lamp<span>Rainbow desk lamp</span></a></li>
+      <li><a href="#dichroic" style="--c:#2bb8e6">Dichroic art set<span>Light sculpture</span></a></li>
+      <li><a href="#keychain" style="--c:#8a4dff">Piano keychain<span>Pocket instrument</span></a></li>
+    </ul>
+  </div>
+</header>
+
+<style>
+.projects h2{font-size:clamp(32px,4.5vw,44px)}
+.intro{color:var(--mute);max-width:60ch;margin:10px 0 0}
+.draft{font-size:13px;color:var(--mute);margin:6px 0 0}
+.row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(28px,4vw,48px) 0;border-top:1px solid var(--line)}
+.row:first-of-type{margin-top:28px}
+.row:nth-of-type(even) .ph{order:2}
+.ph{aspect-ratio:4/3;background:var(--ph);border-radius:10px;display:grid;place-items:center;text-align:center;color:var(--mute);font-size:14px;padding:16px;
+  background-image:repeating-linear-gradient(135deg,transparent 0 14px,color-mix(in srgb,var(--mute) 10%,transparent) 14px 15px)}
+.ph b{display:block;width:44px;height:6px;border-radius:3px;background:var(--c);margin:0 auto 10px}
+.row h3{font-size:clamp(28px,3.4vw,36px)}
+.what{color:var(--mute);margin:6px 0 14px;font-size:17px}
+.row p{margin:0 0 14px;max-width:58ch}
+.specs{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0 0 16px;font-size:15px}
+.specs dt{color:var(--mute)}.specs dd{margin:0}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600}
+.status::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
+.shot{margin:0}.shot img,.log img,.log video{display:block;width:100%;height:auto;border-radius:10px;background:var(--ph)}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px;max-width:60ch}
+.log{padding:0 0 clamp(28px,4vw,48px)}
+.log h4{font-size:20px;font-stretch:78%;margin:0 0 14px}
+.log-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(16px,3vw,40px);align-items:start}
+.log figure{margin:0}
+.log img{background:#fff}
+@media(max-width:760px){.row{grid-template-columns:minmax(0,1fr)}.row:nth-of-type(even) .ph{order:0}.log-grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main>
+<section class="band projects" id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <p class="intro">Four builds, from a research instrument to things meant for a shelf or a pocket. None are on sale yet; the lamp and keychain will be listed on eBay first.</p>
+    <p class="draft">Draft text and photo placeholders, to be replaced.</p>
+
+    <article class="row" id="phytospec" style="--c:#3fd17a">
+      <figure class="shot"><img src="media/phytospec-leaf-analysis.jpg" width="1600" height="1201" alt="Top-down camera view of a young lettuce in its pot, with the sensor's 9.5 cm field of view circled and the detected leaf area highlighted in green in a corner inset"><figcaption>What PhytoSpec sees: the leaf area is measured from the camera image, inside the spectral sensor's 9.5 cm field of view.</figcaption></figure>
+      <div>
+        <h3>PhytoSpec</h3>
+        <p class="what">A multispectral plant monitor</p>
+        <p>PhytoSpec watches plants grow by measuring the light they reflect. A spectral sensor and a near-infrared camera look down at the leaves, while a second sensor reads the light falling on them. From that it tracks leaf health indices, light dose and growth over days, and logs everything to a small web dashboard.</p>
+        <dl class="specs">
+          <dt>Brain</dt><dd>Raspberry Pi Zero 2 W</dd>
+          <dt>Sensing</dt><dd>Two AS7343 spectral sensors, NoIR camera, temperature and humidity</dd>
+          <dt>Lighting</dt><dd>Custom 8-channel LED panel and driver board</dd>
+        </dl>
+        <span class="status">Personal research build</span>
+      </div>
+    </article>
+    <div class="log" style="--c:#3fd17a">
+      <h4>From the grow log</h4>
+      <div class="log-grid">
+        <figure>
+          <video controls muted playsinline preload="none" poster="media/timelapse-poster.jpg" width="720" height="742">
+            <source src="media/phytospec-timelapse.mp4" type="video/mp4">
+          </video>
+          <figcaption>Time-lapse of one lettuce from day 30 to day 55 after sowing. The graph underneath tracks its leaf area, with the pH, hydrogen peroxide and nutrient changes marked.</figcaption>
+        </figure>
+        <figure>
+          <img src="media/phytospec-ndvi-chart.png" width="1560" height="845" alt="Chart of leaf area and NDVI from day 40 to day 55. Leaf area falls to a low around day 48, then climbs past its earlier level by day 53; NDVI stays flat through the dip and then rises.">
+          <figcaption>Leaf area from the camera and NDVI from the spectral sensor, days 40 to 55. After the nutrient change on day 45.8 the canopy drooped for about three days, then recovered and grew past its earlier size.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <article class="row" id="suncatcher" style="--c:#ffd84a">
+      <div class="ph"><div><b></b>Photo: lamp casting rainbows in a dark room</div></div>
+      <div>
+        <h3>Suncatcher lamp</h3>
+        <p class="what">A small lamp that fills a room with rainbows</p>
+        <p>A single bright LED shines through cut crystal, scattering small rainbows across the walls and ceiling. It runs from any USB charger, draws under one watt and stays cool to the touch. The body is 3D printed.</p>
+        <dl class="specs">
+          <dt>Power</dt><dd>5 V USB, under 1 W; USB adapter included</dd>
+          <dt>Light</dt><dd>One LED with constant-current driver</dd>
+          <dt>Body</dt><dd>3D printed</dd>
+        </dl>
+        <span class="status">In development · eBay listing planned</span>
+      </div>
+    </article>
+
+    <article class="row" id="dichroic" style="--c:#2bb8e6">
+      <div class="ph"><div><b></b>Photo: dichroic pieces in the light field</div></div>
+      <div>
+        <h3>Dichroic art set</h3>
+        <p class="what">Coloured light from clear glass</p>
+        <p>A narrow beam falls at a low angle across a board and spreads into a U-shaped field of light. Small pieces of dichroic acrylic stand inside it, each at its own angle. Dichroic material passes some colours and reflects others, so every piece throws two different colours, and moving one changes the whole picture.</p>
+        <dl class="specs">
+          <dt>Pieces</dt><dd>3 cm dichroic acrylic</dd>
+          <dt>Light</dt><dd>Single narrow beam</dd>
+        </dl>
+        <span class="status">Prototype</span>
+      </div>
+    </article>
+
+    <article class="row" id="keychain" style="--c:#8a4dff">
+      <div class="ph"><div><b></b>Photo: keychain in hand</div></div>
+      <div>
+        <h3>Piano keychain</h3>
+        <p class="what">Five clicky keys that play a tune</p>
+        <p>A keyboard-clicker keychain where every key plays a piano note. The five keys sit in two rows, like the black and white keys of a real piano. In free-play mode you play whatever you like; in beat mode any key plays the next note of a stored song, so anyone can play a tune by tapping in rhythm.</p>
+        <dl class="specs">
+          <dt>Keys</dt><dd>5, in two rows</dd>
+          <dt>Sound</dt><dd>Miniature speaker</dd>
+          <dt>Power</dt><dd>Rechargeable battery</dd>
+        </dl>
+        <span class="status">Designing the circuit board</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+.about{background:var(--ph)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,4vw,56px)}
+.about h2{font-size:clamp(32px,4.5vw,44px)}
+.about p{margin:0 0 12px;max-width:60ch}
+@media(max-width:760px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band about" id="about">
+  <div class="wrap">
+    <h2>About</h2>
+    <div>
+      <p>I'm Pipe. I work in the space sector in the UK, and build things at home in London in my spare time.</p>
+      <p>A longer biography is on the way.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+footer{background:var(--night);color:#9aa6c0;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;align-items:center}
+footer a{color:#c9d1e3}
+</style>
+<footer class="band">
+  <div class="wrap">
+    <span>PhytoSpec · London</span>
+    <a href="https://github.com/iamtawon">github.com/iamtawon</a>
+  </div>
+</footer>
+</body>
+</html>
